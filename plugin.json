@@ -1,0 +1,18 @@
+{
+  "name": "ios-simulator",
+  "displayName": "iOS Simulator",
+  "version": "1.0.0",
+  "description": "Interactive iOS Simulator side panel and headless MCP automation tools for building, mirroring, controlling, and debugging iOS apps in Antigravity.",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/erdfws/agy-ios-simulator",
+  "repository": "https://github.com/erdfws/agy-ios-simulator",
+  "suggestedPrompts": [
+    "打开 iOS Simulator 侧边栏并查看当前运行的模拟器画面",
+    "编译当前 Xcode 项目并运行到已启动的 iPhone 模拟器，截图检查首页布局",
+    "在模拟器里点击操作流程并抓取应用最近两分钟的日志排查报错"
+  ],
+  "author": {
+    "name": "erdfws",
+    "url": "https://github.com/erdfws"
+  }
+}

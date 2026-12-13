@@ -1,0 +1,22 @@
+# Native compiled bridge binary (built locally for each user's macOS/Xcode via scripts/build.sh)
+bin/
+
+# macOS & editor noise
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+node_modules/
+.env
+.env.*
+
+# Local reference screenshots
+已粘贴*.png
+*.local.png

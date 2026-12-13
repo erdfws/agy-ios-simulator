@@ -1,0 +1,20 @@
+{
+  "command": "node",
+  "args": [
+    "server.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "iOS Simulator",
+  "description": "Live interactive iOS Simulator side panel with native IOSurface video mirror, HID touch & keyboard control, device switcher, real-time logs, and debugging tools.",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "iOS Simulator",
+    "views": [
+      {
+        "title": "iOS Simulator",
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE"
+      }
+    ]
+  }
+}

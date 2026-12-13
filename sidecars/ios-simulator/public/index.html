@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iOS Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Row 1: Compact Native Menu Bar (Edit / Device / View) -->
+    <div class="menubar" role="menubar">
+      <div class="menu-anchor">
+        <button class="menu-trigger" data-menu="edit" type="button">
+          <span>Edit</span>
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg>
+        </button>
+        <div id="menu-edit" class="dropdown hidden" role="menu">
+          <button class="dd-item" data-action="copy-screen" type="button"><span>Save Screenshot (PNG)</span><kbd>⌘S</kbd></button>
+          <button class="dd-item" data-action="open-text" type="button"><span>Type Text (CJK / Unicode)…</span></button>
+          <div class="dd-sep"></div>
+          <button class="dd-item" data-action="paste-to-sim" type="button"><span>Paste Clipboard to Simulator</span><kbd>⌘V</kbd></button>
+          <button class="dd-item" data-action="pull-clipboard" type="button"><span>Read Simulator Pasteboard</span></button>
+        </div>
+      </div>
+
+      <div class="menu-anchor">
+        <button class="menu-trigger" data-menu="device" type="button">
+          <span>Device</span>
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg>
+        </button>
+        <div id="menu-device" class="dropdown hidden" role="menu">
+          <button class="dd-item" data-action="home" type="button"><span>Home</span><kbd>⌘⇧H</kbd></button>
+          <button class="dd-item" data-action="lock" type="button"><span>Lock / Wake</span><kbd>⌘L</kbd></button>
+          <button class="dd-item" data-action="shake" type="button"><span>Shake Gesture</span><kbd>⌃⌘Z</kbd></button>
+          <button class="dd-item" data-action="vol-up" type="button"><span>Volume Up</span><kbd>⌘↑</kbd></button>
+          <button class="dd-item" data-action="vol-down" type="button"><span>Volume Down</span><kbd>⌘↓</kbd></button>
+          <button class="dd-item" data-action="siri" type="button"><span>Siri</span></button>
+          <div class="dd-sep"></div>
+          <button class="dd-item" data-action="toggle-appearance" type="button"><span id="ddAppearanceLabel">Toggle Dark / Light Mode</span></button>
+          <button class="dd-item" data-action="status-bar-941" type="button"><span>Status Bar: 9:41 Full Signal</span></button>
+          <button class="dd-item" data-action="status-bar-reset" type="button"><span>Reset Status Bar</span></button>
+          <div class="dd-sep"></div>
+          <button class="dd-item" data-action="open-url-tab" type="button"><span>Open URL / Deep Link…</span></button>
+          <button class="dd-item" data-action="open-apps-tab" type="button"><span>Installed Apps &amp; Xcode Build…</span></button>
+          <button class="dd-item" data-action="open-logs-tab" type="button"><span>Live System Logs…</span></button>
+          <button class="dd-item" data-action="open-controls-tab" type="button"><span>Simulate GPS Location…</span></button>
+          <div class="dd-sep"></div>
+          <button class="dd-item" data-action="detach" type="button"><span>Detach Simulator</span></button>
+          <button class="dd-item" data-action="shutdown" type="button"><span>Shutdown Simulator</span></button>
+          <button class="dd-item danger" data-action="erase" type="button"><span>Erase All Content &amp; Settings…</span></button>
+        </div>
+      </div>
+
+      <div class="menu-anchor">
+        <button class="menu-trigger" data-menu="view" type="button">
+          <span>View</span>
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg>
+        </button>
+        <div id="menu-view" class="dropdown hidden" role="menu">
+          <button class="dd-item" data-action="zoom-fit" type="button"><span>Fit to Window</span><kbd>⌘0</kbd></button>
+          <button class="dd-item" data-action="zoom-actual" type="button"><span>Actual Size (1:1)</span><kbd>⌘1</kbd></button>
+          <button class="dd-item" data-action="zoom-in" type="button"><span>Zoom In</span><kbd>⌘+</kbd></button>
+          <button class="dd-item" data-action="zoom-out" type="button"><span>Zoom Out</span><kbd>⌘-</kbd></button>
+          <div class="dd-sep"></div>
+          <button class="dd-item" data-action="toggle-bezel" type="button"><span id="ddBezelLabel">✓ Show Device Bezel</span></button>
+          <button class="dd-item" data-action="toggle-quality" type="button"><span id="ddQualityLabel">Stream Quality: Standard</span></button>
+          <button class="dd-item" data-action="toggle-dev-sheet" type="button"><span>Toggle Developer Drawer</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Active Simulator Selector + 4 Zoom Controls -->
+    <div class="subbar">
+      <div class="menu-anchor device-anchor">
+        <button id="deviceTrigger" class="device-trigger" type="button" aria-haspopup="menu" aria-expanded="false">
+          <span id="deviceTitleName" class="dev-name">iOS Simulator</span>
+          <span id="deviceTitleRuntime" class="dev-runtime"></span>
+          <svg class="dev-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg>
+        </button>
+
+        <div id="deviceMenu" class="dropdown device-dropdown hidden" role="menu">
+          <div id="deviceMenuList" class="dd-scroll"></div>
+          <div class="dd-sep"></div>
+          <button id="menuDetachBtn" class="dd-item hidden" type="button"><span>Detach simulator</span></button>
+          <button id="menuShutdownBtn" class="dd-item hidden" type="button"><span>Shutdown simulator</span></button>
+          <button id="menuAddBtn" class="dd-item" type="button"><span>Add simulator…</span></button>
+        </div>
+      </div>
+
+      <!-- Exact 4 Zoom Magnifier Icons from Screenshot -->
+      <div class="zoom-controls" role="toolbar" aria-label="Zoom">
+        <button id="zoomOutBtn" class="zoom-btn" type="button" title="Zoom Out (⌘-)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="20" y2="20"/><line x1="8" y1="10.5" x2="13" y2="10.5"/>
+          </svg>
+        </button>
+        <button id="zoomFitBtn" class="zoom-btn active" type="button" title="Fit to Window (⌘0)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="20" y2="20"/>
+            <path d="M8.2 9V8.2H9M12 8.2h.8V9M12.8 12v.8H12M9 12.8h-.8V12" stroke-width="1.6"/>
+          </svg>
+        </button>
+        <button id="zoomActualBtn" class="zoom-btn" type="button" title="Actual Size 1:1 (⌘1)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="20" y2="20"/>
+            <path d="M10.5 8v5M9.4 9.1l1.1-1.1" stroke-width="1.6"/>
+          </svg>
+        </button>
+        <button id="zoomInBtn" class="zoom-btn" type="button" title="Zoom In (⌘+)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="20" y2="20"/>
+            <line x1="8" y1="10.5" x2="13" y2="10.5"/><line x1="10.5" y1="8" x2="10.5" y2="13"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Center Stage -->
+    <main id="viewport" class="viewport">
+      <!-- Empty / Detached State -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="13" y="5" width="22" height="38" rx="5.5"/>
+            <rect x="20" y="9" width="8" height="2" rx="1" fill="currentColor" stroke="none" opacity="0.45"/>
+            <line x1="20" y1="39" x2="28" y2="39" opacity="0.5"/>
+          </svg>
+        </div>
+        <div id="emptyTitle" class="empty-title">iOS Simulator</div>
+        <div id="emptySub" class="empty-sub">Attach a local Xcode simulator to preview and interact with your app.</div>
+        <div class="split-btn">
+          <button id="attachPrimaryBtn" class="split-main" type="button">Attach simulator</button>
+          <button id="attachArrowBtn" class="split-arrow" type="button" aria-label="Choose simulator">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Simulator Hardware Frame + Bottom Pill + Caption -->
+      <div id="stageColumn" class="stage-column hidden">
+        <div id="canvasScrollArea" class="canvas-scroll-area">
+          <div id="hardwareShell" class="hardware-shell" tabindex="0" aria-label="iOS Simulator Screen">
+            <!-- Realistic Side Buttons (Clickable!) -->
+            <button id="hwActionBtn" class="hw-btn left action" type="button" title="Action / Mute" tabindex="-1"></button>
+            <button id="hwVolUpBtn" class="hw-btn left vol-up" type="button" title="Volume Up" tabindex="-1"></button>
+            <button id="hwVolDownBtn" class="hw-btn left vol-down" type="button" title="Volume Down" tabindex="-1"></button>
+            <button id="hwPowerBtn" class="hw-btn right power" type="button" title="Lock / Wake" tabindex="-1"></button>
+
+            <div id="screenClip" class="screen-clip">
+              <canvas id="simCanvas"></canvas>
+              <div id="touchIndicator" class="touch-indicator"></div>
+              <div id="loadingOverlay" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <div id="loadingTitle" class="loading-title">Connecting…</div>
+                <div id="loadingSub" class="loading-sub"></div>
+                <button id="loadingRetryBtn" class="retry-btn hidden" type="button">Retry</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exact 5-Icon Floating Bottom Action Pill Bar -->
+        <div class="bottom-pill" role="toolbar" aria-label="Simulator actions">
+          <button id="pillHomeBtn" class="pill-icon-btn" type="button" title="Home (⌘⇧H)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/>
+              <path d="M9.5 20.5V14.5h5v6"/>
+            </svg>
+          </button>
+          <button id="pillRotateBtn" class="pill-icon-btn" type="button" title="Rotate Orientation">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="7" width="8.5" height="13.5" rx="2"/>
+              <path d="M14.5 4.5a5 5 0 0 1 5 5"/><polyline points="17.5 3 14.5 4.5 16 7.2"/>
+            </svg>
+          </button>
+          <button id="pillShotBtn" class="pill-icon-btn" type="button" title="Take Screenshot (PNG)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 18.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3l1.7-2.4h4.6L16 7h3a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13.5" r="3.4"/>
+            </svg>
+          </button>
+          <button id="pillRecordBtn" class="pill-icon-btn" type="button" title="Record Video (WebM)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6.5" width="13.5" height="11" rx="2"/>
+              <path d="m16.5 10.5 4.5-2.5v8l-4.5-2.5z"/>
+            </svg>
+          </button>
+          <button id="pillToolsBtn" class="pill-icon-btn" type="button" title="Developer Tools, Logs & Deep Link">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.2 3.8a2.1 2.1 0 0 1 3 3L8 19l-4.5 1.2L4.7 15.7Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Subtle Centered Footer Note -->
+        <div id="footerCaption" class="footer-caption">
+          Click screen to interact · Use Device or ✏️ for logs, deep links, and Xcode build.
+        </div>
+      </div>
+    </main>
+
+    <!-- Collapsible Developer Drawer -->
+    <section id="devSheet" class="dev-sheet collapsed" aria-label="Developer Tools">
+      <div class="sheet-tabs">
+        <button class="sheet-tab active" data-tab="logs" type="button">Logs</button>
+        <button class="sheet-tab" data-tab="apps" type="button">Apps &amp; Build</button>
+        <button class="sheet-tab" data-tab="input" type="button">URL &amp; Text</button>
+        <button class="sheet-tab" data-tab="controls" type="button">Location &amp; Tools</button>
+        <span id="streamBadge" class="stream-badge">--</span>
+        <button id="sheetCloseBtn" class="sheet-close" type="button" title="Close">✕</button>
+      </div>
+
+      <div class="sheet-pane active" data-pane="logs">
+        <div class="row">
+          <input id="logFilterInput" class="input" placeholder="Filter logs (process, keyword)…" />
+          <button id="logStreamBtn" class="btn primary" type="button">Stream</button>
+          <button id="logClearBtn" class="btn" type="button">Clear</button>
+        </div>
+        <pre id="logOutput" class="log-box">Click Stream to inspect live simulator logs.</pre>
+      </div>
+
+      <div class="sheet-pane" data-pane="apps">
+        <div class="row">
+          <input id="buildPathInput" class="input" placeholder="Xcode project folder / .xcodeproj / .xcworkspace" />
+          <input id="buildSchemeInput" class="input scheme-in" placeholder="Scheme" />
+          <button id="buildRunBtn" class="btn primary" type="button">Build &amp; Run</button>
+        </div>
+        <div class="row space-between">
+          <span class="label">Installed User Apps</span>
+          <button id="refreshAppsBtn" class="btn sm" type="button">Refresh</button>
+        </div>
+        <div id="appsList" class="apps-list">
+          <div class="muted-center">Click Refresh to list installed apps.</div>
+        </div>
+      </div>
+
+      <div class="sheet-pane" data-pane="input">
+        <div class="field">
+          <span class="label">Open URL / Deep Link</span>
+          <div class="row">
+            <input id="deepLinkInput" class="input" placeholder="https://… or myapp://…" />
+            <button id="openUrlBtn" class="btn primary" type="button">Open</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Type Text (CJK / Unicode)</span>
+          <div class="row">
+            <input id="sendTextInput" class="input" placeholder="Send text to focused iOS field…" />
+            <button id="sendTextBtn" class="btn primary" type="button">Send</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Pasteboard Sync</span>
+          <div class="row">
+            <input id="clipboardInput" class="input" placeholder="Pasteboard content…" />
+            <button id="pbPushBtn" class="btn" type="button">Push</button>
+            <button id="pbPullBtn" class="btn" type="button">Pull</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-pane" data-pane="controls">
+        <div class="field">
+          <span class="label">Simulate GPS Location</span>
+          <div class="chip-grid">
+            <button class="chip" data-loc="37.3349,-122.0090" type="button">Cupertino</button>
+            <button class="chip" data-loc="39.9042,116.4074" type="button">Beijing</button>
+            <button class="chip" data-loc="31.2304,121.4737" type="button">Shanghai</button>
+            <button class="chip" data-loc="35.6762,139.6503" type="button">Tokyo</button>
+            <button id="clearLocBtn" class="chip" type="button">Clear</button>
+          </div>
+          <div class="row" style="margin-top:4px;">
+            <input id="latInput" class="input" placeholder="Latitude" />
+            <input id="lonInput" class="input" placeholder="Longitude" />
+            <button id="setLocBtn" class="btn" type="button">Set</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Quick Actions</span>
+          <div class="chip-grid">
+            <button id="appearanceQuickBtn" class="chip" type="button">Toggle Light / Dark</button>
+            <button id="shakeQuickBtn" class="chip" type="button">Shake (⌃⌘Z)</button>
+            <button id="cleanStatusBarBtn" class="chip" type="button">Status Bar 9:41</button>
+            <button id="resetStatusBarBtn" class="chip" type="button">Reset Status Bar</button>
+            <button id="qualityQuickBtn" class="chip" type="button">Quality: Standard</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Simulator Modal -->
+    <div id="createModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-title">Add simulator</div>
+        <div class="field">
+          <span class="label">Name</span>
+          <input id="createNameInput" class="input" placeholder="e.g. iPhone 18 Pro" />
+        </div>
+        <div class="field">
+          <span class="label">Device Type</span>
+          <select id="createTypeSelect" class="input"></select>
+        </div>
+        <div class="field">
+          <span class="label">OS Runtime</span>
+          <select id="createRuntimeSelect" class="input"></select>
+        </div>
+        <div class="modal-actions">
+          <button id="createCancelBtn" class="btn" type="button">Cancel</button>
+          <button id="createConfirmBtn" class="btn primary" type="button">Create &amp; Boot</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
